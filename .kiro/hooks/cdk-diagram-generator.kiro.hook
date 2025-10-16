@@ -1,0 +1,22 @@
+{
+  "enabled": true,
+  "name": "CDK Architecture Diagram Generator",
+  "description": "Analyzes modified CDK files and generates or updates AWS service architecture diagrams using Python diagrams package DSL. Parses CDK code to identify AWS services, their relationships, and data flow. Creates visual representations showing infrastructure components, connections, and dependencies with appropriate groupings like VPCs, subnets, and logical service boundaries.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "**/*.ts",
+      "**/*.js",
+      "**/*.py",
+      "**/cdk.json",
+      "**/*stack*.ts",
+      "**/*stack*.js",
+      "**/*stack*.py"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "分析修改後的 CDK 檔案，並使用 Python diagrams 套件 DSL 生成或更新 AWS 服務架構圖。解析 CDK 程式碼以識別 AWS 服務、它們之間的關係以及資料流向。如果先前的架構圖不存在，則建立一個視覺化呈現，顯示基礎設施元件、連接關係和相依性。包含適當的分組，例如 VPC、子網路和邏輯服務邊界。否則，在建立新架構圖之前先刪除先前的架構圖。輸出可執行的 Python diagrams 程式碼以生成架構圖。"
+  }
+}
