@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>太空射擊遊戲</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            position: relative;
+        }
+        
+        #gameContainer {
+            text-align: center;
+            position: relative;
+        }
+        
+        canvas {
+            border: 2px solid #fff;
+            background: linear-gradient(to bottom, #000428, #004e92);
+        }
+        
+        #gameInfo {
+            color: white;
+            margin-top: 10px;
+            font-size: 18px;
+        }
+        
+        #controls {
+            color: white;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+        
+        #gameOver {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 24px;
+            text-align: center;
+            display: none;
+            z-index: 1001;
+        }
+        
+        button {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+        
+        button:hover {
+            background: #45a049;
+        }
+        
+        /* 介紹頁面專用樣式 */
+        #introductionPage {
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        #introductionPage h1 {
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes glow {
+            from { text-shadow: 0 0 10px #00ff00; }
+            to { text-shadow: 0 0 20px #00ff00, 0 0 30px #00ff00; }
+        }
+        
+        #startGameButton:active {
+            transform: scale(0.95);
+        }
+    </style>
+</head>
+<body>
+    <div id="gameContainer">
+        <canvas id="gameCanvas" width="800" height="600"></canvas>
+        <div id="gameInfo">
+            <span>分數: <span id="score">0</span></span>
+            <span style="margin-left: 20px;">生命: <span id="lives">3</span></span>
+        </div>
+        <div id="controls">
+            使用 WASD 或方向鍵移動，空白鍵射擊
+        </div>
+        <div id="gameOver">
+            <h2>遊戲結束!</h2>
+            <p>最終分數: <span id="finalScore">0</span></p>
+            <button onclick="restartGame()">重新開始</button>
+            <button onclick="resetToIntroduction()">回到介紹頁面</button>
+        </div>
+    </div>
+    
+    <!-- 載入順序很重要：基礎類別 -> 系統類別 -> 實體類別 -> 場景類別 -> 主初始化 -->
+    
+    <!-- 基礎場景類別 -->
+    <script src="js/scenes/base/BaseScene.js"></script>
+    
+    <!-- 核心系統服務 -->
+    <script src="js/core/ThemeSystem.js"></script>
+    <script src="js/core/CharacterSystem.js"></script>
+    <script src="js/core/SceneManager.js"></script>
+    
+    <!-- 管理器 -->
+    <script src="js/managers/SettingsManager.js"></script>
+    <script src="js/managers/PerformanceMonitor.js"></script>
+    
+    <!-- 效果系統 -->
+    <script src="js/effects/Particle.js"></script>
+    <script src="js/effects/ThemedParticle.js"></script>
+    <script src="js/effects/ThemeVisualEffects.js"></script>
+    
+    <!-- 遊戲實體 -->
+    <script src="js/entities/CollisionUtils.js"></script>
+    <script src="js/entities/Bullet.js"></script>
+    <script src="js/entities/HealthBar.js"></script>
+    <script src="js/entities/Enemy.js"></script>
+    
+    <!-- 強化道具系統 -->
+    <script src="js/systems/powerups/PowerUp.js"></script>
+    <script src="js/systems/PowerUpSystem.js"></script>
+    <script src="js/systems/PowerUpUIManager.js"></script>
+    
+    <!-- 場景類別 -->
+    <script src="js/scenes/GameScene.js"></script>
+    <script src="js/scenes/IntroductionScene.js"></script>
+    <script src="js/scenes/ThemeSelectionScene.js"></script>
+    <script src="js/scenes/CharacterSelectionScene.js"></script>
+    <script src="js/scenes/index.js"></script>
+    
+    <!-- 主初始化檔案 -->
+    <script src="js/main.js"></script>
+</body>
+</html>
