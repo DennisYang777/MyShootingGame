@@ -1,0 +1,65 @@
+# 作業系統產生的檔案
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# 編輯器配置檔案
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# 臨時檔案
+*.tmp
+*.temp
+*.log
+*.cache
+
+# Node.js (如果未來需要)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Python 快取檔案
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# 自動生成的圖片檔案
+generated-diagrams/*.png
+generated-diagrams/*.jpg
+generated-diagrams/*.svg
+
+# 備份檔案
+*.bak
+*.backup
+*.old
+
+# 壓縮檔案
+*.zip
+*.tar.gz
+*.rar
+
+# 開發工具產生的檔案
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# 瀏覽器除錯檔案
+*.map
+
+# 測試覆蓋率報告
+coverage/
+*.lcov
+
+# 文檔生成檔案
+docs/build/
